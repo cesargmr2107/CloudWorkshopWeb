@@ -11,14 +11,25 @@ body::before {
         url('/static/background.jpg') center / cover;
 }
 
-/* Sizes follow the shorter screen side (large on a projector), with minimums
-   so the page stays readable on phones */
+/* All sizes are multiples of --u, which is based on rem so that zooming the
+   browser (Ctrl + / Ctrl -) makes the title and list bigger or smaller.
+   The minimums keep the page readable on phones */
+:root {
+    --u: 0.38rem;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+    :root {
+        --u: 0.25rem;
+    }
+}
+
 h1 {
     text-align: center;
     margin: 0;
-    padding: 2vmin 2vw 1vmin;
+    padding: 4vh 2vw calc(1 * var(--u));
     font-family: 'Grandiflora One', cursive;
-    font-size: max(2.25rem, 8vmin);
+    font-size: max(2.25rem, calc(8 * var(--u)));
     font-weight: bold;
     color: white;
     text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
@@ -28,10 +39,10 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 2.5vmin;
-    margin: 0 auto 2vmin;
+    gap: calc(2.5 * var(--u));
+    margin: 0 auto 4vh;
     color: white;
-    font: 600 max(1.1rem, 4vmin) system-ui, 'Segoe UI', Arial, sans-serif;
+    font: 600 max(1.1rem, calc(4 * var(--u))) system-ui, 'Segoe UI', Arial, sans-serif;
     letter-spacing: 0.15em;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
 }
@@ -39,7 +50,7 @@ h1 {
 #environment::before,
 #environment::after {
     content: "";
-    width: 12vmin;
+    width: calc(12 * var(--u));
     height: 3px;
     background-color: white;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
@@ -53,11 +64,11 @@ h1 {
 #item-list {
     display: block;
     width: fit-content;
-    min-width: min(50rem, 50vw);
+    min-width: min(calc(80 * var(--u)), 92vw);
     max-width: 92vw;
     box-sizing: border-box;
-    margin: 0 auto 2vmin;
-    padding: 1vmin 4vmin;
+    margin: 0 auto calc(2 * var(--u));
+    padding: calc(1 * var(--u)) calc(4 * var(--u));
     border-radius: 25px;
     background-color: #FFFDF9;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -66,8 +77,8 @@ h1 {
 .item {
     display: flex;
     align-items: center;
-    gap: 2.5vmin;
-    padding: 1.5vmin 0;
+    gap: calc(2.5 * var(--u));
+    padding: calc(1.5 * var(--u)) 0;
 }
 
 .item + .item {
@@ -76,8 +87,8 @@ h1 {
 
 input[type="checkbox"] {
     flex-shrink: 0;
-    width: max(1.35rem, 3.6vmin);
-    height: max(1.35rem, 3.6vmin);
+    width: max(1.35rem, calc(3.6 * var(--u)));
+    height: max(1.35rem, calc(3.6 * var(--u)));
     accent-color: #0B5CAD;
 }
 
@@ -85,7 +96,7 @@ input[type="checkbox"] {
     min-width: 0;
     overflow-wrap: anywhere;
     color: #111111;
-    font: max(1.15rem, 4vmin)/1.3 'Indie Flower', cursive;
+    font: max(1.15rem, calc(4 * var(--u)))/1.3 'Indie Flower', cursive;
 }
 
 @media (max-width: 600px) {
@@ -136,21 +147,21 @@ body::before {
 
 #add-form {
     display: flex;
-    gap: 2vmin;
-    padding: 1.5vmin 0;
+    gap: calc(2 * var(--u));
+    padding: calc(1.5 * var(--u)) 0;
     border-top: 2px solid #D8CFC4;
 }
 
 .delete-button,
 #add-form button {
     flex-shrink: 0;
-    width: max(2.2rem, 5vmin);
-    height: max(2.2rem, 5vmin);
+    width: max(2.2rem, calc(5 * var(--u)));
+    height: max(2.2rem, calc(5 * var(--u)));
     padding: 0;
     border: 0;
     border-radius: 50%;
     color: white;
-    font: bold max(1rem, 3vmin)/1 system-ui, 'Segoe UI', Arial, sans-serif;
+    font: bold max(1rem, calc(3 * var(--u)))/1 system-ui, 'Segoe UI', Arial, sans-serif;
 }
 
 /* Quiet grey X that turns red when pointed at */
@@ -174,10 +185,10 @@ body::before {
 #new-item {
     flex: 1;
     min-width: 0;
-    padding: 0 1.5vmin;
+    padding: 0 calc(1.5 * var(--u));
     border: 2px solid #8A8178;
     border-radius: 10px;
-    font: max(1.15rem, 4vmin) 'Indie Flower', cursive;
+    font: max(1.15rem, calc(4 * var(--u))) 'Indie Flower', cursive;
 }
 
 /* Upright screens (phones): the title keeps a fixed position at the top, so it
@@ -185,7 +196,7 @@ body::before {
 @media (orientation: portrait) {
     h1 {
         padding-top: 5vh;
-        font-size: max(2.5rem, 11vmin);
+        font-size: max(2.5rem, calc(11 * var(--u)));
     }
 
     #environment {
@@ -194,6 +205,6 @@ body::before {
 
     .item,
     #add-form {
-        padding: max(1.5vmin, 1.2vh) 0;
+        padding: max(calc(1.5 * var(--u)), 1.2vh) 0;
     }
 }
