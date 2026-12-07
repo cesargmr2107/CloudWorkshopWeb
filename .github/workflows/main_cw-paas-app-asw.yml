@@ -19,7 +19,7 @@ jobs:
 
 
     - name: Set up Python version
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v1
       with:
         python-version: '3.12'
 
@@ -34,5 +34,5 @@ jobs:
       with:
         app-name: cw-paas-app-asw
         slot-name: Production
-        publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_F49CA048A9BB4878B474268954EDCE89 }}
+        publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_EDB4E19BB9274761B2FAA25E8F9FB225 }}
 
