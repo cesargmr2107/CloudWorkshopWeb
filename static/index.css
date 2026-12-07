@@ -18,7 +18,7 @@ h1 {
     margin: 0;
     padding: 2vmin 2vw 1vmin;
     font-family: 'Grandiflora One', cursive;
-    font-size: max(2.25rem, 9vmin);
+    font-size: max(2.25rem, 8vmin);
     font-weight: bold;
     color: white;
     text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
@@ -29,7 +29,7 @@ h1 {
     align-items: center;
     justify-content: center;
     gap: 2.5vmin;
-    margin: 0 auto 3vmin;
+    margin: 0 auto 2vmin;
     color: white;
     font: 600 max(1.1rem, 4vmin) system-ui, 'Segoe UI', Arial, sans-serif;
     letter-spacing: 0.15em;
@@ -56,7 +56,7 @@ h1 {
     min-width: min(50rem, 50vw);
     max-width: 92vw;
     box-sizing: border-box;
-    margin: 0 auto 3vmin;
+    margin: 0 auto 2vmin;
     padding: 1vmin 4vmin;
     border-radius: 25px;
     background-color: #FFFDF9;
@@ -67,7 +67,7 @@ h1 {
     display: flex;
     align-items: center;
     gap: 2.5vmin;
-    padding: 1.9vmin 0;
+    padding: 1.5vmin 0;
 }
 
 .item + .item {
@@ -76,16 +76,16 @@ h1 {
 
 input[type="checkbox"] {
     flex-shrink: 0;
-    width: max(1.35rem, 4vmin);
-    height: max(1.35rem, 4vmin);
+    width: max(1.35rem, 3.6vmin);
+    height: max(1.35rem, 3.6vmin);
     accent-color: #0B5CAD;
 }
 
-label {
+.text {
     min-width: 0;
     overflow-wrap: anywhere;
     color: #111111;
-    font: max(1.15rem, 4.5vmin)/1.3 'Indie Flower', cursive;
+    font: max(1.15rem, 4vmin)/1.3 'Indie Flower', cursive;
 }
 
 @media (max-width: 600px) {
@@ -112,4 +112,70 @@ body::before {
     body::before {
         animation: none;
     }
+}
+
+/* Editing */
+.text {
+    flex: 1;
+    margin: 0;
+}
+
+.text {
+    border-radius: 6px;
+    cursor: text;
+}
+
+.text:hover {
+    background-color: #F3ECE2;
+}
+
+.text:focus {
+    outline: 3px solid #0B5CAD;
+    background-color: white;
+}
+
+#add-form {
+    display: flex;
+    gap: 2vmin;
+    padding: 1.5vmin 0;
+    border-top: 2px solid #D8CFC4;
+}
+
+.delete-button,
+#add-form button {
+    flex-shrink: 0;
+    width: max(2.2rem, 5vmin);
+    height: max(2.2rem, 5vmin);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: white;
+    font: bold max(1rem, 3vmin)/1 system-ui, 'Segoe UI', Arial, sans-serif;
+}
+
+/* Quiet grey X that turns red when pointed at */
+.delete-button {
+    background-color: transparent;
+    color: #A39B92;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.delete-button:hover,
+.delete-button:focus-visible {
+    background-color: #FBE9E7;
+    color: #B3261E;
+}
+
+#add-form button {
+    background-color: #0B5CAD;
+}
+
+#new-item {
+    flex: 1;
+    min-width: 0;
+    padding: 0 1.5vmin;
+    border: 2px solid #8A8178;
+    border-radius: 10px;
+    font: max(1.15rem, 4vmin) 'Indie Flower', cursive;
 }
