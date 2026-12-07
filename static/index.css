@@ -179,3 +179,21 @@ body::before {
     border-radius: 10px;
     font: max(1.15rem, 4vmin) 'Indie Flower', cursive;
 }
+
+/* Upright screens (phones): the title keeps a fixed position at the top, so it
+   doesn't move when items are added, and the list starts a bit lower */
+@media (orientation: portrait) {
+    h1 {
+        padding-top: 5vh;
+        font-size: max(2.5rem, 11vmin);
+    }
+
+    #environment {
+        margin-bottom: 6vh;
+    }
+
+    .item,
+    #add-form {
+        padding: max(1.5vmin, 1.2vh) 0;
+    }
+}
