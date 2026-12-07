@@ -13,6 +13,7 @@ def index():
 
     # Check platform
     iaas_or_pass = "IaaS" if platform.uname().node == "cw-iaas-app-vm" else "PaaS"
+    iaas_or_pass = app.config.get("ENVIRONMENT_LABEL", iaas_or_pass)
 
     # Connect to database
     db_connection_string = os.environ["SQLAZURECONNSTR_DB_CONNECTION_STRING"]
