@@ -21,13 +21,13 @@ jobs:
     - name: Set up Python version
       uses: actions/setup-python@v6
       with:
-        python-version: '3.15'
+        python-version: '3.12'
 
     - name: Build using AppService-Build
       uses: azure/appservice-build@v2
       with:
         platform: python
-        platform-version: '3.15'
+        platform-version: '3.12'
 
     - name: Run Azure webapp deploy action using publish profile credentials
       uses: azure/webapps-deploy@v2
