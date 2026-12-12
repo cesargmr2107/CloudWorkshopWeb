@@ -18,12 +18,21 @@ jobs:
       uses: actions/checkout@master
 
 
-    # Dependencies are installed by App Service during deployment
-    # (requires the app setting SCM_DO_BUILD_DURING_DEPLOYMENT=true)
+    - name: Set up Python version
+      uses: actions/setup-python@v1
+      with:
+        python-version: '3.12'
+
+    - name: Build using AppService-Build
+      uses: azure/appservice-build@v2
+      with:
+        platform: python
+        platform-version: '3.12'
+
     - name: Run Azure webapp deploy action using publish profile credentials
       uses: azure/webapps-deploy@v2
       with:
         app-name: cw-paas-app-asw
         slot-name: Production
-        publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_EDB4E19BB9274761B2FAA25E8F9FB225 }}
+        publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_CDB45A17A687478196C0DAB5BB829483 }}
 
